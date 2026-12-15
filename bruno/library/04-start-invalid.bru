@@ -1,0 +1,16 @@
+meta {
+  name: 4. Недопустимые параметры — 400
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/library/start?n=0&m=3&k=2
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 400
+  res.body.status: eq 400
+}

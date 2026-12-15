@@ -1,0 +1,19 @@
+meta {
+  name: 2. Статистика во время чтения (~1 с)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/library/status
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.state: eq "RUNNING"
+  res.body.free: eq 3
+  res.body.reading: eq 3
+  res.body.read: eq 0
+}

@@ -1,0 +1,24 @@
+meta {
+  name: 1. Запуск симуляции
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/library/start?n=16&m=3&k=5
+  body: none
+  auth: none
+}
+
+params:query {
+  n: 16
+  m: 3
+  k: 5
+}
+
+assert {
+  res.status: eq 202
+  res.body.books: eq 6
+  res.body.students: eq 3
+  res.body.readSeconds: eq 2
+}

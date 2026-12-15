@@ -1,0 +1,19 @@
+meta {
+  name: 5. Свободных книг нет (~3 с)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/library/status
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.state: eq "FINISHED"
+  res.body.free: eq 0
+  res.body.reading: eq 3
+  res.body.read: eq 3
+}

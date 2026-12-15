@@ -1,0 +1,16 @@
+meta {
+  name: 3. Повторный запуск — 409
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/library/start?n=6&m=3&k=2
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 409
+  res.body.status: eq 409
+}
