@@ -62,13 +62,7 @@ public class LibrarySimulationService {
      *         или все потоки завершились (например, прерваны); иначе {@code RUNNING}
      */
     public synchronized SimulationState state() {
-        if (library == null) {
-            return SimulationState.NOT_STARTED;
-        }
-        if (library.status().free() == 0 || students.stream().noneMatch(Thread::isAlive)) {
-            return SimulationState.FINISHED;
-        }
-        return SimulationState.RUNNING;
+        return snapshot().state();
     }
 
     /**
@@ -77,10 +71,24 @@ public class LibrarySimulationService {
      * @return снимок счётчиков; до запуска — нули
      */
     public synchronized LibraryStatus status() {
+        return snapshot().status();
+    }
+
+    /**
+     * Состояние и счётчики за один захват монитора: значения в ответе не противоречат друг другу.
+     * Правила состояния — как в {@link #state()}.
+     *
+     * @return согласованный снимок симуляции
+     */
+    public synchronized SimulationSnapshot snapshot() {
         if (library == null) {
-            return new LibraryStatus(0, 0, 0);
+            return new SimulationSnapshot(SimulationState.NOT_STARTED, new LibraryStatus(0, 0, 0));
         }
-        return library.status();
+        LibraryStatus status = library.status();
+        SimulationState state = status.free() == 0 || students.stream().noneMatch(Thread::isAlive)
+                ? SimulationState.FINISHED
+                : SimulationState.RUNNING;
+        return new SimulationSnapshot(state, status);
     }
 
     /**
